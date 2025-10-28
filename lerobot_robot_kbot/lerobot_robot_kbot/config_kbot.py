@@ -32,23 +32,47 @@ class KBotConfig(RobotConfig):
     """
     port: str = "can0"  # CAN interface identifier
     
-    # CAN actuator configuration
-    left_arm_ids: List[int] = field(default_factory=lambda: [11, 12, 13, 14, 15])
-    right_arm_ids: List[int] = field(default_factory=lambda: [21, 22, 23, 24, 25])
-
+    # CAN actuator configuration - all 22 actuators from RobotConfig
+    # Left arm (6 actuators)
+    left_arm_ids: List[int] = field(default_factory=lambda: [11, 12, 13, 14, 15, 16])
     left_arm_names: List[str] = field(default_factory=lambda: [
-        "left_shoulder_pitch",
-        "left_shoulder_roll", 
-        "left_shoulder_yaw",
-        "left_elbow",
-        "left_wrist",
+        "dof_left_shoulder_pitch_03",
+        "dof_left_shoulder_roll_03",
+        "dof_left_shoulder_yaw_02",
+        "dof_left_elbow_02",
+        "dof_left_wrist_00",
+        "dof_left_wrist_gripper_05",
     ])
+    
+    # Right arm (6 actuators)
+    right_arm_ids: List[int] = field(default_factory=lambda: [21, 22, 23, 24, 25, 26])
     right_arm_names: List[str] = field(default_factory=lambda: [
-        "right_shoulder_pitch",
-        "right_shoulder_roll",
-        "right_shoulder_yaw", 
-        "right_elbow",
-        "right_wrist",
+        "dof_right_shoulder_pitch_03",
+        "dof_right_shoulder_roll_03",
+        "dof_right_shoulder_yaw_02",
+        "dof_right_elbow_02",
+        "dof_right_wrist_00",
+        "dof_right_wrist_gripper_05",
+    ])
+    
+    # Left leg (5 actuators)
+    left_leg_ids: List[int] = field(default_factory=lambda: [31, 32, 33, 34, 35])
+    left_leg_names: List[str] = field(default_factory=lambda: [
+        "dof_left_hip_pitch_04",
+        "dof_left_hip_roll_03",
+        "dof_left_hip_yaw_03",
+        "dof_left_knee_04",
+        "dof_left_ankle_02",
+    ])
+    
+    # Right leg (5 actuators)
+    right_leg_ids: List[int] = field(default_factory=lambda: [41, 42, 43, 44, 45])
+    right_leg_names: List[str] = field(default_factory=lambda: [
+        "dof_right_hip_pitch_04",
+        "dof_right_hip_roll_03",
+        "dof_right_hip_yaw_03",
+        "dof_right_knee_04",
+        "dof_right_ankle_02",
     ])
 
     # CAN-specific parameters

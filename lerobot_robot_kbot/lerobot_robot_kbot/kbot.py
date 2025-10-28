@@ -78,8 +78,13 @@ class KBot(Robot):
         self.cameras = make_cameras_from_configs(config.cameras)
     
     def _create_joint_order(self) -> List[str]:
-        """Create the joint order from left and right arm names."""
-        return self.config.left_arm_names + self.config.right_arm_names
+        """Create the joint order from all actuator names."""
+        return (
+            self.config.left_arm_names + 
+            self.config.right_arm_names +
+            self.config.left_leg_names +
+            self.config.right_leg_names
+        )
     
     def _create_motor_configs(self) -> Dict[str, Motor]:
         """Create motor configurations for CAN actuators.
@@ -89,16 +94,32 @@ class KBot(Robot):
         """
         motors = {}
         
-        # Create motors for left arm
-        for i, (joint_name, can_id) in enumerate(zip(self.config.left_arm_names, self.config.left_arm_ids)):
+        # Create motors for left arm (6 actuators)
+        for joint_name, can_id in zip(self.config.left_arm_names, self.config.left_arm_ids):
             motors[joint_name] = Motor(
                 can_id,  # Use CAN ID as motor ID
                 "can_actuator",  # Motor type identifier
                 MotorNormMode.RANGE_M100_100,  # Normalized range
             )
         
-        # Create motors for right arm  
-        for i, (joint_name, can_id) in enumerate(zip(self.config.right_arm_names, self.config.right_arm_ids)):
+        # Create motors for right arm (6 actuators)
+        for joint_name, can_id in zip(self.config.right_arm_names, self.config.right_arm_ids):
+            motors[joint_name] = Motor(
+                can_id,  # Use CAN ID as motor ID
+                "can_actuator",  # Motor type identifier
+                MotorNormMode.RANGE_M100_100,  # Normalized range
+            )
+        
+        # Create motors for left leg (5 actuators)
+        for joint_name, can_id in zip(self.config.left_leg_names, self.config.left_leg_ids):
+            motors[joint_name] = Motor(
+                can_id,  # Use CAN ID as motor ID
+                "can_actuator",  # Motor type identifier
+                MotorNormMode.RANGE_M100_100,  # Normalized range
+            )
+        
+        # Create motors for right leg (5 actuators)
+        for joint_name, can_id in zip(self.config.right_leg_names, self.config.right_leg_ids):
             motors[joint_name] = Motor(
                 can_id,  # Use CAN ID as motor ID
                 "can_actuator",  # Motor type identifier
